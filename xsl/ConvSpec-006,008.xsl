@@ -31,7 +31,7 @@
   <!-- return the material type for the 008 from the leader -->
   <xsl:template match="marc:leader" mode="mMaterialType008">
     <xsl:choose>
-      <xsl:when test="(substring(.,7,1) = 'a' or substring(.,7,1 = 't')) and
+      <xsl:when test="(substring(.,7,1) = 'a' or substring(.,7,1) = 't') and
                       (substring(.,8,1) = 'a' or substring(.,8,1) = 'c' or substring(.,8,1) = 'd' or substring(.,8,1) = 'm')">BK</xsl:when>
       <xsl:when test="substring(.,7,1) = 'm'">CF</xsl:when>
       <xsl:when test="substring(.,7,1) = 'e' or substring(.,7,1) = 'f'">MP</xsl:when>

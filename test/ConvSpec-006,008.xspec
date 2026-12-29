@@ -25,6 +25,30 @@
       <x:expect label="Material type for 008 determined by leader" select="'BK'"/>
     </x:scenario>
 
+    <x:scenario label="008 material type for a manuscript monograph">
+      <x:context mode="mMaterialType008">
+        <marc:leader>00000ntm a2200000 i 4500</marc:leader>
+      </x:context>
+      <x:expect label="Manuscript language material uses Books 008" select="'BK'"/>
+    </x:scenario>
+
+    <x:scenario label="008 material type for a manuscript collection">
+      <x:context mode="mMaterialType008">
+        <marc:leader>00000ntc a2200000 i 4500</marc:leader>
+      </x:context>
+      <x:expect label="Manuscript collections use Books 008" select="'BK'"/>
+    </x:scenario>
+
+    <!-- Regression for #275, reported with the XPath correction by attiaalshareef. -->
+    <x:scenario label="Books 008 literary form for printed and manuscript language material">
+      <x:context href="data/ConvSpec-006,008/manuscript.xml"/>
+      <x:expect label="Printed language material retains its literary form" test="//bf:Work[@rdf:about='http://example.org/printed#Work']/bf:genreForm/bf:GenreForm/@rdf:about = 'http://id.loc.gov/authorities/genreForms/gf2015026020'"/>
+      <x:expect label="Manuscript language material retains its literary form" test="//bf:Work[@rdf:about='http://example.org/manuscript#Work']/bf:genreForm/bf:GenreForm/@rdf:about = 'http://id.loc.gov/authorities/genreForms/gf2015026020'"/>
+      <x:expect label="Manuscript literary form has a label" test="//bf:Work[@rdf:about='http://example.org/manuscript#Work']/bf:genreForm/bf:GenreForm/rdfs:label = 'Novels'"/>
+      <x:expect label="Manuscript Work type is preserved" test="//bf:Work[@rdf:about='http://example.org/manuscript#Work']/rdf:type/@rdf:resource = 'http://id.loc.gov/ontologies/bibframe/Manuscript'"/>
+      <x:expect label="Computer files do not use Books literary form codes" test="not(//bf:Work[@rdf:about='http://example.org/computer#Work']/bf:genreForm/bf:GenreForm[@rdf:about='http://id.loc.gov/authorities/genreForms/gf2015026020'])"/>
+    </x:scenario>
+
     <x:scenario label="ALL MATERIALS">
       <x:context href="data/ConvSpec-006,008/marc.xml"/>
       <x:expect label="pos 0-5 should set the AdminMetadata to type 'create'" test="//bf:Work[1]/bf:adminMetadata[1]/bf:AdminMetadata/bf:status/bf:Status/@rdf:about = 'http://id.loc.gov/vocabulary/mstatus/n'"/>
