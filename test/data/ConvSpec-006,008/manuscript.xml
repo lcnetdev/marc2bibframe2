@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<marc:collection xmlns:marc="http://www.loc.gov/MARC21/slim">
+  <marc:record>
+    <marc:leader>00000nam a2200000 i 4500</marc:leader>
+    <marc:controlfield tag="001">printed</marc:controlfield>
+    <marc:controlfield tag="008">261023s1667    sy            000 f ara d</marc:controlfield>
+  </marc:record>
+  <marc:record>
+    <marc:leader>00000ntm a2200000 i 4500</marc:leader>
+    <marc:controlfield tag="001">manuscript</marc:controlfield>
+    <marc:controlfield tag="008">261023s1667    sy            000 f ara d</marc:controlfield>
+  </marc:record>
+  <marc:record>
+    <marc:leader>00000nmm a2200000 i 4500</marc:leader>
+    <marc:controlfield tag="001">computer</marc:controlfield>
+    <marc:controlfield tag="008">261023s1667    sy            000 f ara d</marc:controlfield>
+  </marc:record>
+</marc:collection>
